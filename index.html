@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kotel Connect - Bringing Your Prayers To The Western Wall</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Assistant for Hebrew, Playfair Display for elegant headers, Inter for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Jewish icons and other decorative symbols -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Assistant', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        holyDark: '#070913',
+                        holyNavy: '#0f132a',
+                        holyPurple: '#22153a',
+                        goldJerusalem: '#dfb76c',
+                        goldGlow: '#f3d294',
+                        ledBlue: '#00f2fe',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070913;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        /* Custom Glowing backlights mimicking LEDs */
+        .led-glow-gold {
+            box-shadow: 0 0 30px -5px rgba(223, 183, 108, 0.25);
+            border: 1px solid rgba(223, 183, 108, 0.2);
+        }
+        .led-glow-blue {
+            box-shadow: 0 0 30px -5px rgba(0, 242, 254, 0.2);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+        }
+        .led-glow-purple {
+            box-shadow: 0 0 35px -5px rgba(139, 92, 246, 0.25);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+        .led-text-gold {
+            text-shadow: 0 0 10px rgba(223, 183, 108, 0.5);
+        }
+        .led-text-blue {
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+        /* Smooth page transition & interactive active states */
+        .active-tab {
+            border-bottom: 2px solid #dfb76c;
+            color: #dfb76c;
+        }
+        /* Background decorative stone pattern using soft gradients */
+        .kotel-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(15, 19, 42, 0.6) 0%, rgba(7, 9, 19, 0.95) 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22153a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dfb76c;
+        }
+    </style>
+</head>
+<body class="kotel-bg min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-holyDark/90 backdrop-blur-md border-b border-white/5 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-goldJerusalem to-holyPurple flex items-center justify-center shadow-lg led-glow-gold">
+                    <i class="fa-solid fa-gopuran text-2xl text-holyDark group-hover:rotate-12 transition-transform duration-300"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-wider text-goldJerusalem block led-text-gold">KOTEL CONNECT</span>
+                    <span class="text-[10px] text-gray-400 tracking-widest uppercase block -mt-1" data-key="sub-logo">GLOBAL PRAYER GATEWAY</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="flex items-center gap-4 md:gap-8 text-sm md:text-base font-medium text-gray-300">
+                <a href="#about" class="hover:text-goldJerusalem transition-colors" data-key="nav-about">אודות המיזם</a>
+                <a href="#send-note" class="hover:text-goldJerusalem transition-colors" data-key="nav-send">שליחת פתק</a>
+                <a href="#pricing" class="hover:text-goldJerusalem transition-colors" data-key="nav-pricing">מנויי תפילה</a>
+                <a href="#shop" class="hover:text-goldJerusalem transition-colors" data-key="nav-shop">חנות יהדות</a>
+                <a href="#tracker" class="hover:text-goldJerusalem transition-colors text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                    <span data-key="nav-track">מעקב פתקים</span>
+                </a>
+            </nav>
+
+            <!-- Language Switcher & Quick Portal Button -->
+            <div class="flex items-center gap-3">
+                <!-- Dual Language Button -->
+                <button onclick="toggleLanguage()" class="bg-holyNavy px-3 py-1.5 rounded-lg border border-goldJerusalem/30 text-xs font-semibold hover:border-goldJerusalem text-goldJerusalem transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                
+                <!-- Portal Trigger -->
+                <button onclick="openPortalModal()" class="bg-gradient-to-r from-goldJerusalem to-amber-500 hover:from-amber-500 hover:to-goldJerusalem text-holyDark px-4 py-2 rounded-lg font-bold text-sm transition-all shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span data-key="nav-portal">אזור אישי</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-16 lg:py-24 px-4 overflow-hidden border-b border-white/5">
+        <!-- LED Backlight Background elements -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-goldJerusalem/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-purple-900/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-cyan-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left Side (Text content) -->
+            <div class="lg:col-span-7 space-y-6 text-right" id="hero-text-container">
+                <div class="inline-flex items-center gap-2 bg-goldJerusalem/10 border border-goldJerusalem/30 px-3 py-1.5 rounded-full text-goldJerusalem text-sm font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-goldJerusalem animate-pulse"></span>
+                    <span data-key="hero-badge">ירושלים מחברת לבבות - שירות גלובלי מלא</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold font-serif leading-tight">
+                    <span class="block text-white" data-key="hero-title-1">גם אם אינך יכול להגיע,</span>
+                    <span class="text-gradient bg-clip-text text-transparent bg-gradient-to-r from-goldJerusalem via-amber-200 to-goldGlow led-text-gold block mt-2" data-key="hero-title-2">
+                        התפילה שלך תגיע לכותל
+                    </span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed" data-key="hero-desc">
+                    Kotel Connect מאפשר לכל אדם ברחבי העולם לשלוח פתק תפילה אישי לכותל המערבי בירושלים. אנו מדפיסים ומכניסים את הפתקים פיזית בחרדת קודש ובדיסקרטיות מלאה, לצד מנויי תפילה קבועים, תרומות לעמותות וחנות יודאיקה עשירה.
+                </p>
+
+                <!-- Floating Slogan quotes -->
+                <div class="border-r-4 border-goldJerusalem pr-4 py-1 my-6 bg-holyNavy/30 rounded-l-lg p-3">
+                    <p class="text-goldJerusalem italic font-serif text-lg">"Your Prayer. Your Connection. Jerusalem."</p>
+                    <p class="text-gray-400 text-xs mt-1" data-key="hero-slogan-desc">מכל מקום בעולם אל הלב הפועם של העם היהודי</p>
+                </div>
+
+                <!-- Call to action buttons -->
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#send-note" class="bg-gradient-to-r from-goldJerusalem to-amber-500 hover:from-amber-500 hover:to-goldJerusalem text-holyDark px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:scale-[1.02] transition-all flex items-center gap-2 led-glow-gold">
+                        <i class="fa-solid fa-pen-fancy"></i>
+                        <span data-key="btn-send-free">שלח פתק חינם עכשיו</span>
+                    </a>
+                    <a href="#pricing" class="bg-holyNavy hover:bg-holyNavy/80 text-white px-8 py-4 rounded-xl font-semibold border border-white/10 hover:border-goldJerusalem/50 transition-all flex items-center gap-2">
+                        <span data-key="btn-explore-subs">מסלולי מנוי שנתיים וחודשיים</span>
+                    </a>
+                </div>
+
+                <!-- Delivery stats / Badges -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/5">
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-bold text-goldJerusalem font-serif led-text-gold">100%</span>
+                        <span class="text-xs md:text-sm text-gray-400" data-key="stat-privacy">דיסקרטיות ופרטיות מלאה</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-bold text-blue-400 font-serif led-text-blue">48h</span>
+                        <span class="text-xs md:text-sm text-gray-400" data-key="stat-time">עדכון סטטוס והדפסה שבועית</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-bold text-amber-500 font-serif">5,000+</span>
+                        <span class="text-xs md:text-sm text-gray-400" data-key="stat-members">יעד חברי קהילה מחוברים</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side (Visual Interactive Box / Kotel Live view simulation) -->
+            <div class="lg:col-span-5 relative">
+                <!-- Outer glowing border / LED Frame -->
+                <div class="relative bg-gradient-to-b from-holyNavy to-holyDark rounded-3xl p-6 border border-goldJerusalem/20 shadow-2xl led-glow-gold overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-goldJerusalem/5 rounded-full blur-2xl"></div>
+                    
+                    <!-- Decorative Top Header -->
+                    <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <span class="text-xs font-mono text-goldJerusalem/70">KOTEL-CONNECT-LIVE-STATUS</span>
+                    </div>
+
+                    <!-- Live feed placeholder box mimicking physical wall connection -->
+                    <div class="relative h-64 rounded-2xl overflow-hidden bg-black/40 border border-white/5 flex flex-col justify-end p-4">
+                        <!-- Simulated wall texture with styling overlays -->
+                        <div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay" style="background-image: url('https://placehold.co/600x400/0f132a/dfb76c?text=Jerusalem+Western+Wall');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                        
+                        <!-- Floating golden LED aura -->
+                        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-goldJerusalem/15 rounded-full blur-xl animate-pulse"></div>
+
+                        <div class="relative z-10 space-y-2">
+                            <span class="bg-goldJerusalem/20 text-goldJerusalem border border-goldJerusalem/40 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block">LIVE TRANSMISSION</span>
+                            <h3 class="font-serif text-lg font-bold text-white leading-tight" data-key="live-box-title">החיבור השבועי שלכם לירושלים</h3>
+                            <p class="text-xs text-gray-300" data-key="live-box-desc">המתנדבים שלנו מדפיסים, מקפלים ומכניסים את הפתקים שלכם בחרדת קודש ישירות בין אבני הכותל העתיקות.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trust indicators inside the interactive box -->
+                    <div class="mt-6 space-y-3">
+                        <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-goldJerusalem/10 flex items-center justify-center text-goldJerusalem">
+                                <i class="fa-solid fa-shield-halved text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white" data-key="live-trust-1-title">אבטחה ופרטיות מושלמת</h4>
+                                <p class="text-xs text-gray-400" data-key="live-trust-1-desc">הפתק סגור בקובץ מוצפן ואינו נקרא לעולם על ידי צוות האתר.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white" data-key="live-trust-2-title">אישור ביצוע מצולם</h4>
+                                <p class="text-xs text-gray-400" data-key="live-trust-2-desc">כל משתמש מקבל תמונות וסרטונים מהכותל המערבי בסיום השילוח.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Funnel & Free Note Section -->
+    <section id="send-note" class="py-16 px-4 max-w-7xl mx-auto relative">
+        <div class="absolute top-1/2 left-1/4 w-80 h-80 bg-purple-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold font-serif text-goldJerusalem led-text-gold" data-key="funnel-title">שלח פתק תפילה לכותל - ללא עלות</h2>
+            <p class="text-gray-300 mt-2" data-key="funnel-subtitle">מלאו את פרטיכם והקלידו את התפילה האישית שלכם. אנו נדפיס ונניח את הפתק פיזית אחת לשבוע.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Main Free Note Form (Interactive Step 1 of Funnel) -->
+            <div class="lg:col-span-7 bg-holyNavy/80 rounded-3xl p-6 lg:p-8 border border-white/5 shadow-xl led-glow-gold">
+                <form id="free-note-form" onsubmit="handleNoteSubmit(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Name input -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2" data-key="label-name">שם מלא</label>
+                            <input type="text" id="note-name" required class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem transition-colors" placeholder="ישראל ישראלי">
+                        </div>
+                        <!-- Email input -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2" data-key="label-email">כתובת אימייל (לקבלת אישורים)</label>
+                            <input type="email" id="note-email" required class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem transition-colors" placeholder="name@domain.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <!-- Phone input -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2" data-key="label-phone">מספר טלפון (וואטסאפ לעדכונים)</label>
+                            <input type="tel" id="note-phone" required class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem transition-colors" placeholder="+972-50-0000000">
+                        </div>
+                        <!-- Country Select -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2" data-key="label-country">מדינת מגורים</label>
+                            <select id="note-country" required class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem transition-colors">
+                                <option value="ישראל" selected>ישראל (Israel)</option>
+                                <option value="ארצות הברית">ארצות הברית (USA)</option>
+                                <option value="קנדה">קנדה (Canada)</option>
+                                <option value="בריטניה">בריטניה (UK)</option>
+                                <option value="אוסטרליה">אוסטרליה (Australia)</option>
+                                <option value="צרפת">צרפת (France)</option>
+                                <option value="אחר">אחר (Other)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Prayer Category Select -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2" data-key="label-category">קטגוריית התפילה</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <button type="button" onclick="selectCategory('בריאות ורפואה')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5 active" id="cat-first">
+                                <i class="fa-solid fa-heart-pulse"></i> <span data-key="cat-health">בריאות ורפואה</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('פרנסה והצלחה')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-briefcase"></i> <span data-key="cat-livelihood">פרנסה והצלחה</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('זוגיות ושלום בית')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-hands-holding-child"></i> <span data-key="cat-marriage">זוגיות וזיווג</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('ילדים ומשפחה')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-baby"></i> <span data-key="cat-family">ילדים ומשפחה</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('חיילי צהל')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-shield text-blue-400"></i> <span data-key="cat-soldiers">שמירה על החיילים</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('לעילוי נשמת')" class="category-btn py-2 px-3 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold hover:border-goldJerusalem/50 hover:text-goldJerusalem transition-all text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-candle-holder"></i> <span data-key="cat-memory">זיכרון לנפטר</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Note Content Area -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-300" data-key="label-note-text">תוכן הפתק האישי</label>
+                            <span class="text-xs text-gray-400 font-mono" id="char-counter">0 / 500 תווים</span>
+                        </div>
+                        <textarea id="note-text" required maxlength="500" oninput="updateCharCount()" rows="5" class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem transition-colors resize-none" placeholder="הקלד כאן את תפילתך האישית בפרטיות ובשפה המועדפת עליך..."></textarea>
+                    </div>
+
+                    <!-- Informative Privacy Banner -->
+                    <div class="bg-goldJerusalem/5 border border-goldJerusalem/20 p-4 rounded-xl flex gap-3">
+                        <i class="fa-solid fa-lock text-goldJerusalem text-lg mt-0.5"></i>
+                        <p class="text-xs text-gray-300 leading-relaxed" data-key="form-privacy-note">
+                            <strong>הגנת פרטיות קדושה:</strong> התוכן שלכם מודפס ומקופל ישירות על ידי מערכת אוטומטית מאובטחת. אף אדם מצוות האתר אינו רשאי לקרוא את פתקי התפילה.
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-goldJerusalem to-amber-500 hover:from-amber-500 hover:to-goldJerusalem text-holyDark font-bold py-4 rounded-xl text-lg transition-all shadow-lg flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-key="btn-submit-note">שליחת פתק לכותל המערבי</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Funnel Explanation & Value Proposition (Right Side) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-holyNavy/40 border border-white/5 rounded-3xl p-6 space-y-4">
+                    <h3 class="text-xl font-bold font-serif text-white flex items-center gap-2">
+                        <i class="fa-solid fa-star text-goldJerusalem"></i>
+                        <span data-key="funnel-val-title">מה כולל השירות החינמי?</span>
+                    </h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="funnel-val-1">הדפסה פיזית של הפתק האישי שלכם בבית דפוס מקומי בירושלים.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="funnel-val-2">הכנסה שבועית של הפתקים בחיבוק ואהבה בין אבני הכותל.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="funnel-val-3">אישור במייל כאשר הפתק התקבל וכאשר הודפס בפועל.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Step-by-Step Trust Path with glowing LED indicators -->
+                <div class="bg-holyNavy/40 border border-white/5 rounded-3xl p-6">
+                    <h3 class="text-xl font-bold font-serif text-white mb-6 flex items-center gap-2" data-key="trust-flow-title">
+                        <i class="fa-solid fa-route text-blue-400"></i> מסלול השקיפות של הפתק שלך
+                    </h3>
+                    
+                    <div class="relative pl-6 space-y-6">
+                        <!-- Connecting Line -->
+                        <div class="absolute right-[19px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-400 via-purple-500 to-goldJerusalem"></div>
+
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-holyDark border-2 border-blue-400 flex items-center justify-center text-xs font-bold text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.3)]">1</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm" data-key="flow-s1-title">הפתק מתקבל במערכת</h4>
+                                <p class="text-xs text-gray-400" data-key="flow-s1-desc">מיד עם השליחה, קובץ מוצפן נוצר ומחכה לתור ההדפסה השבועי.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-holyDark border-2 border-indigo-400 flex items-center justify-center text-xs font-bold text-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.3)]">2</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm" data-key="flow-s2-title">הפתק מודפס בבטחה</h4>
+                                <p class="text-xs text-gray-400" data-key="flow-s2-desc">ההדפסה מתבצעת ללא מגע יד אדם הקורא את התוכן, קיפול הדף נעשה אוטומטית.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-holyDark border-2 border-purple-400 flex items-center justify-center text-xs font-bold text-purple-400 shadow-[0_0_10px_rgba(167,139,250,0.3)]">3</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm" data-key="flow-s3-title">העברה לנציג בירושלים</h4>
+                                <p class="text-xs text-gray-400" data-key="flow-s3-desc">הפתקים המקופלים מועברים לשליחים המורשים והמתנדבים שלנו בעיר העתיקה.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex items-start gap-4 relative z-10">
+                            <div class="w-10 h-10 rounded-full bg-holyDark border-2 border-goldJerusalem flex items-center justify-center text-xs font-bold text-goldJerusalem shadow-[0_0_15px_rgba(223,183,108,0.3)]">4</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm" data-key="flow-s4-title">הטמנה פיזית בין האבנים</h4>
+                                <p class="text-xs text-gray-400" data-key="flow-s4-desc">ההטמנה מלווה בתמונות, סרטונים שבועיים ואישור ביצוע במערכת ובניוזלטר.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Funnel Modal -->
+    <div id="donation-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-holyNavy rounded-3xl max-w-lg w-full p-6 border border-goldJerusalem/40 shadow-2xl led-glow-gold relative space-y-6">
+            <button onclick="closeDonationModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Funnel progress indicator -->
+            <div class="flex items-center gap-2 justify-center text-xs text-goldJerusalem">
+                <span class="px-2 py-1 rounded bg-goldJerusalem/10 border border-goldJerusalem/20 font-bold" data-key="modal-step-1">שלב 1: פתק התקבל</span>
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                <span class="px-2 py-1 rounded bg-amber-500 text-holyDark font-bold" data-key="modal-step-2">שלב 2: תרומה לעמותה (בחירה)</span>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-serif text-white" data-key="modal-success-title">תודה! פתק התפילה שלך מוכן להעברה</h3>
+                <p class="text-gray-300 text-sm mt-2" data-key="modal-success-desc">במסגרת מסורת צדקה ותפילה, נשמח להציע לכם לתרום לעמותה לבחירתכם בישראל. 100% מהתרומה מועבר ליעד הנבחר.</p>
+            </div>
+
+            <!-- Charity Selection Dropdown -->
+            <div class="space-y-2">
+                <label class="block text-sm font-semibold text-gray-300" data-key="modal-charity-label">בחרו עמותה לתרומה</label>
+                <select id="donation-charity" class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem">
+                    <option value="צדקה כללית">צדקה כללית לעניי ירושלים (General Tzedakah)</option>
+                    <option value="סלי מזון לנזקקים">מזון לנזקקים ומשפחות מעוטות יכולת (Food Security)</option>
+                    <option value="מוסדות תורה וחינוך">תמיכה במוסדות תורה וישיבות (Torah Institutions)</option>
+                    <option value="תמיכה בחיילי צהל">רווחה ותמיכה בחיילי צה"ל ובכוחות הביטחון (IDF Welfare)</option>
+                    <option value="פעילות קהילתית וחסד">פעילות קהילתית וקירוב לבבות (Jewish Outreach)</option>
+                </select>
+            </div>
+
+            <!-- Donation Amount Selector -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-300 mb-3" data-key="modal-amount-label">סכום תרומה מוצע (USD)</label>
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <button type="button" onclick="selectDonationAmount(5)" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg font-mono font-bold text-white hover:border-goldJerusalem active" id="btn-donation-first">$5</button>
+                    <button type="button" onclick="selectDonationAmount(10)" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg font-mono font-bold text-white hover:border-goldJerusalem">$10</button>
+                    <button type="button" onclick="selectDonationAmount(18)" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg font-mono font-bold text-goldJerusalem border-goldJerusalem/50 hover:border-goldJerusalem">$18 <span class="block text-[8px] font-sans font-normal" data-key="chai">ח"י</span></button>
+                    <button type="button" onclick="selectDonationAmount(36)" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg font-mono font-bold text-white hover:border-goldJerusalem">$36</button>
+                    <button type="button" onclick="selectDonationAmount(72)" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg font-mono font-bold text-white hover:border-goldJerusalem">$72</button>
+                    <button type="button" onclick="toggleCustomDonation()" class="donation-amt-btn py-2.5 bg-holyDark border border-white/10 rounded-lg text-xs font-semibold text-gray-300 hover:border-goldJerusalem" data-key="custom-amt">סכום אחר</button>
+                </div>
+                <input type="number" id="custom-donation-input" class="w-full bg-holyDark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-goldJerusalem hidden" placeholder="הזינו סכום מותאם אישית ב-$">
+            </div>
+
+            <!-- Submit donation or skip -->
+            <div class="space-y-2 pt-2">
+                <button onclick="submitDonation()" class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-green-600 hover:to-emerald-500 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <span data-key="modal-btn-donate">בצע תרומה והמשך לקבלת אישורים</span>
+                </button>
+                <button onclick="skipDonation()" class="w-full bg-transparent hover:bg-white/5 text-gray-400 font-semibold py-2 rounded-lg text-xs transition-all underline" data-key="modal-btn-skip">
+                    דלג על תרומה כרגע - שלח את הפתק שלי בלבד
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Tracker Section -->
+    <section id="tracker" class="py-16 px-4 bg-holyNavy/30 border-y border-white/5">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-bold font-serif text-goldJerusalem led-text-gold" data-key="tracker-title">סימולטור מעקב סטטוס פתקים</h2>
+                <p class="text-gray-300 text-sm max-w-xl mx-auto" data-key="tracker-desc">הזינו את כתובת המייל שלכם כדי לדמות את מערכת המעקב של Kotel Connect ולראות היכן נמצא הפתק שלכם ברגע זה.</p>
+            </div>
+
+            <div class="bg-holyDark/90 rounded-3xl p-6 border border-goldJerusalem/20 shadow-xl led-glow-blue">
+                <!-- Tracker Search Input -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <input type="email" id="tracker-email-input" class="flex-1 bg-holyNavy border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-blue-400" placeholder="הקלידו את המייל ששימש לשליחה (למשל: test@connect.com)">
+                    <button onclick="simulateTrack()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold px-8 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span data-key="tracker-btn">חפש פתקים פעילים</span>
+                    </button>
+                </div>
+
+                <!-- Simulation Output -->
+                <div id="tracker-results" class="hidden space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-4">
+                        <div>
+                            <span class="text-xs text-gray-400" data-key="tracker-res-id">מספר סימוכין של פתק:</span>
+                            <span class="text-sm font-mono text-goldJerusalem font-bold" id="track-id-val">#KC-99482</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-400" data-key="tracker-res-cat">קטגוריה:</span>
+                            <span class="text-xs bg-goldJerusalem/15 text-goldJerusalem px-2.5 py-1 rounded-full font-bold ml-2" id="track-cat-val">בריאות ורפואה</span>
+                            <span class="text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full font-bold" data-key="tracker-res-active">מנוי פעיל</span>
+                        </div>
+                    </div>
+
+                    <!-- Steps display -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- Step 1 display -->
+                        <div class="bg-holyNavy p-4 rounded-xl border border-white/5 text-center space-y-2 relative" id="track-step-1">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="font-bold text-xs text-white" data-key="flow-s1-title">הפתק התקבל במערכת</h4>
+                            <span class="text-[10px] text-emerald-400 font-mono" id="track-time-1">01/06/2026 14:22</span>
+                        </div>
+
+                        <!-- Step 2 display -->
+                        <div class="bg-holyNavy p-4 rounded-xl border border-white/5 text-center space-y-2" id="track-step-2">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto text-lg">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="font-bold text-xs text-white" data-key="flow-s2-title">הפתק מודפס בבטחה</h4>
+                            <span class="text-[10px] text-emerald-400 font-mono" id="track-time-2">02/06/2026 09:11</span>
+                        </div>
+
+                        <!-- Step 3 display -->
+                        <div class="bg-holyNavy p-4 rounded-xl border border-white/5 text-center space-y-2" id="track-step-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center mx-auto text-lg animate-pulse" id="track-icon-3">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                            </div>
+                            <h4 class="font-bold text-xs text-white" data-key="flow-s3-title">העברה לנציג בירושלים</h4>
+                            <span class="text-[10px] text-blue-400" id="track-time-3" data-key="track-in-progress">בביצוע השבוע</span>
+                        </div>
+
+                        <!-- Step 4 display -->
+                        <div class="bg-holyNavy p-4 rounded-xl border border-white/5 text-center space-y-2 opacity-50" id="track-step-4">
+                            <div class="w-10 h-10 rounded-full bg-gray-700 text-gray-400 flex items-center justify-center mx-auto text-lg" id="track-icon-4">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </div>
+                            <h4 class="font-bold text-xs text-gray-400" data-key="flow-s4-title">הטמנה פיזית בין האבנים</h4>
+                            <span class="text-[10px] text-gray-400" id="track-time-4" data-key="track-waiting">ממתין לביצוע</span>
+                        </div>
+                    </div>
+
+                    <!-- Additional details / Photo simulation -->
+                    <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                        <div class="bg-white/5 p-4 rounded-xl space-y-2">
+                            <h4 class="text-sm font-bold text-goldJerusalem flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info"></i> <span data-key="tracker-details-header">מידע מעקב נוסף</span>
+                            </h4>
+                            <p class="text-xs text-gray-300" data-key="tracker-sim-msg">מערכת השילוח של המנוי החלה. הפתק יודפס פיזית ויוכנס בירושלים על ידי נציג Kotel Connect ביום שישי הקרוב לפני כניסת השבת. תמונה וסרטון ישלחו ישירות למייל ולטלפון.</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl flex flex-col justify-center items-center text-center space-y-1">
+                            <i class="fa-regular fa-image text-3xl text-gray-400"></i>
+                            <span class="text-xs text-gray-400" data-key="tracker-img-placeholder">תמונת אישור תעלה ברגע ההטמנה בכותל המערבי</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing and Subscription Plans -->
+    <section id="pricing" class="py-16 px-4 max-w-7xl mx-auto relative">
+        <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-goldJerusalem/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs bg-goldJerusalem/10 text-goldJerusalem border border-goldJerusalem/30 px-3 py-1 rounded-full font-bold" data-key="pricing-badge">מנויי תפילה קבועים</span>
+            <h2 class="text-3xl md:text-5xl font-bold font-serif text-white mt-3" data-key="pricing-title">הישאר מחובר לירושלים לאורך כל השנה</h2>
+            <p class="text-gray-300 mt-2" data-key="pricing-subtitle">בחר את תוכנית המנוי שלך. כל מנוי כולל תמיכה מתמשכת, משלוח פתקים שבועיים או חודשיים, תרומה אוטומטית לעמותה ותוכן וואטסאפ מעצים.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            <!-- Free Option Summary Card -->
+            <div class="bg-holyNavy/60 rounded-3xl p-6 border border-white/5 flex flex-col justify-between space-y-6 relative hover:border-white/20 transition-all">
+                <div>
+                    <span class="text-xs uppercase font-bold text-gray-400" data-key="card-free-tag">כניסה למשפך</span>
+                    <h3 class="text-2xl font-serif font-bold text-white mt-1" data-key="card-free-title">פתק בודד בחינם</h3>
+                    <p class="text-gray-400 text-sm mt-2" data-key="card-free-desc">חיבור מהיר ופשוט לכל מי שרוצה לשלוח תפילה מכל מקום בעולם ללא עלות.</p>
+                    
+                    <div class="mt-4 font-mono">
+                        <span class="text-3xl font-extrabold text-white">$0</span>
+                    </div>
+
+                    <!-- Features -->
+                    <ul class="mt-6 space-y-3 text-sm text-gray-300 border-t border-white/5 pt-4">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem"></i>
+                            <span data-key="card-free-f1">פתק אחד לכותל</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem"></i>
+                            <span data-key="card-free-f2">עד 500 תווים</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem"></i>
+                            <span data-key="card-free-f3">אישור קבלה במייל</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span data-key="card-free-f4">ללא תרומה מובנית</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-500">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span data-key="card-free-f5">ללא תמונות וסרטונים אישיים</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <a href="#send-note" class="w-full bg-white/5 hover:bg-white/10 text-white font-semibold py-3 rounded-xl text-center block transition-all">
+                    <span data-key="card-free-btn">המשך לשליחה</span>
+                </a>
+            </div>
+
+            <!-- Monthly Subscription Card (High value) -->
+            <div class="bg-holyNavy rounded-3xl p-6 border-2 border-goldJerusalem shadow-xl led-glow-gold flex flex-col justify-between space-y-6 relative hover:scale-[1.02] transition-all">
+                <div class="absolute -top-4 right-6 bg-gradient-to-r from-goldJerusalem to-amber-500 text-holyDark text-[10px] font-extrabold px-3 py-1 rounded-full tracking-wider uppercase" data-key="card-sub-m-badge">
+                    הנבחר ביותר
+                </div>
+
+                <div>
+                    <span class="text-xs uppercase font-bold text-goldJerusalem" data-key="card-sub-m-tag">תפילה והתמדה</span>
+                    <h3 class="text-2xl font-serif font-bold text-white mt-1" data-key="card-sub-m-title">מנוי חודשי קדוש</h3>
+                    <p class="text-gray-300 text-sm mt-2" data-key="card-sub-m-desc">חידוש אוטומטי חודשי, מושלם לשמירה על חיבור רוחני הדוק ורציף אל ירושלים.</p>
+                    
+                    <div class="mt-4 font-mono">
+                        <span class="text-4xl font-extrabold text-goldJerusalem">$19.90</span>
+                        <span class="text-gray-400 text-xs">/ חודש</span>
+                    </div>
+
+                    <!-- Features -->
+                    <ul class="mt-6 space-y-3 text-sm text-gray-200 border-t border-white/5 pt-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="card-sub-m-f1">2 פתקים בחודש (בהפרש של 7 ימים לפחות)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="card-sub-m-f2">תמונות אישור מהכותל + סרטון הטמנה שבועי</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="card-sub-m-f3">תרומה חודשית מובנית לעמותה לבחירה</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="card-sub-m-f4">הודעת WhatsApp שבועית: פרשת שבוע ופסוק</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-goldJerusalem mt-1 text-xs"></i>
+                            <span data-key="card-sub-m-f5">מערכת אזור אישי לניהול וצפייה בהיסטוריה</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button onclick="simulateSubscription('חודשי', 19.90)" class="w-full bg-gradient-to-r from-goldJerusalem to-amber-500 hover:from-amber-500 hover:to-goldJerusalem text-holyDark font-bold py-3.5 rounded-xl text-center block transition-all">
+                    <span data-key="card-sub-m-btn">הצטרפות למנוי חודשי</span>
+                </button>
+            </div>
+
+            <!-- Annual Subscription Card (Gift Included) -->
+            <div class="bg-holyPurple/80 rounded-3xl p-6 border border-purple-500/30 flex flex-col justify-between space-y-6 relative hover:border-purple-400 transition-all shadow-lg led-glow-purple">
+                <div class="absolute -top-4 right-6 bg-purple-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full tracking-wider uppercase" data-key="card-sub-y-badge">
+                    הכי משתלם + מתנה
+                </div>
+
+                <div>
+                    <span class="text-xs uppercase font-bold text-purple-300" data-key="card-sub-y-tag">התחייבות שנתית</span>
+                    <h3 class="text-2xl font-serif font-bold text-white mt-1" data-key="card-sub-y-title">מנוי תפילה שנתי</h3>
+                    <p class="text-gray-300 text-sm mt-2" data-key="card-sub-y-desc">חיוב חד פעמי שנתי. כולל תפילות לאורך כל השנה וערכת מתנת יהדות ייחודית מירושלים.</p>
+                    
+                    <div class="mt-4 font-mono">
+                        <span class="text-4xl font-extrabold text-purple-300">$180</span>
+                        <span class="text-gray-400 text-xs">/ שנה</span>
+                    </div>
+
+                    <!-- Features -->
+                    <ul class="mt-6 space-y-3 text-sm text-gray-200 border-t border-white/5 pt-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-gift text-purple-300 mt-1 text-xs animate-bounce"></i>
+                            <strong class="text-white" data-key="card-sub-y-gift-title">ערכת יהדות מתנה: ספר תהילים, כרטיס סגולה וברכה מודפסת</strong>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-300 mt-1 text-xs"></i>
+                            <span data-key="card-sub-y-f1">24 פתקים במהלך השנה</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-300 mt-1 text-xs"></i>
+                            <span data-key="card-sub-y-f2">אישורי ביצוע מלאים, תמונות וסרטונים שבועיים</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-300 mt-1 text-xs"></i>
+                            <span data-key="card-sub-y-f3">תרומה חודשית קבועה לעמותה</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-purple-300 mt-1 text-xs"></i>
+                            <span data-key="card-sub-y-f4">תוכן שבועי מותאם בוואטסאפ לבחירת השפה</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button onclick="simulateSubscription('שנתי', 180)" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 rounded-xl text-center block transition-all shadow-[0_0_15px_rgba(139,92,246,0.4)]">
+                    <span data-key="card-sub-y-btn">הצטרפות למסלול שנתי</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Judaica Shop Section -->
+    <section id="shop" class="py-16 px-4 max-w-7xl mx-auto border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-12">
+            <div>
+                <span class="text-xs bg-cyan-950 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded-full font-bold" data-key="shop-badge">חנות יהדות משלימה</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-serif text-white mt-3" data-key="shop-title">חנות היודאיקה של Kotel Connect</h2>
+                <p class="text-gray-300 mt-2" data-key="shop-subtitle">מוצרי קודש איכותיים מיוצרים בירושלים ובארץ הקודש עם משלוח בינלאומי מהיר לכל רחבי הגלובוס.</p>
+            </div>
+            
+            <!-- Floating Cart Indicator -->
+            <div class="bg-holyNavy border border-white/10 rounded-2xl p-4 flex items-center gap-4 shadow-lg led-glow-blue">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl relative">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </div>
+                <div>
+                    <span class="text-xs text-gray-400 block" data-key="shop-cart-title">סל הקניות שלך</span>
+                    <span id="cart-total" class="font-bold text-white text-sm font-mono">$0.00</span>
+                </div>
+                <button onclick="simulateCheckout()" id="checkout-btn" class="bg-cyan-500 hover:bg-cyan-600 text-holyDark font-extrabold text-xs px-3 py-2 rounded-lg transition-all hidden">
+                    לקופה
+                </button>
+            </div>
+        </div>
+
+        <!-- Shop Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Product 1 -->
+            <div class="bg-holyNavy/40 rounded-3xl p-4 border border-white/5 flex flex-col justify-between space-y-4 hover:border-goldJerusalem/30 transition-all relative">
+                <div class="bg-black/40 rounded-2xl h-44 flex items-center justify-center relative overflow-hidden">
+                    <i class="fa-solid fa-book-open text-5xl text-goldJerusalem/40"></i>
+                    <span class="absolute bottom-2 right-2 bg-holyDark text-[10px] text-gray-400 px-2 py-0.5 rounded font-bold" data-key="shop-p1-tag">ספרי קודש</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white" data-key="shop-p1-title">ספר תהילים כיס לדרך</h3>
+                    <p class="text-xs text-gray-400 mt-1" data-key="shop-p1-desc">ספר תהילים מהודר, כריכת עור רכה מעוטרת, מודפס ומבורך בירושלים.</p>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="font-mono font-bold text-goldJerusalem">$12.00</span>
+                        <button onclick="addToCart('ספר תהילים כיס', 12.00)" class="bg-white/5 hover:bg-goldJerusalem hover:text-holyDark text-white p-2 rounded-lg transition-all text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> <span data-key="shop-btn-add">הוסף</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="bg-holyNavy/40 rounded-3xl p-4 border border-white/5 flex flex-col justify-between space-y-4 hover:border-goldJerusalem/30 transition-all relative">
+                <div class="bg-black/40 rounded-2xl h-44 flex items-center justify-center relative overflow-hidden">
+                    <i class="fa-solid fa-scroll text-5xl text-goldJerusalem/40"></i>
+                    <span class="absolute bottom-2 right-2 bg-holyDark text-[10px] text-gray-400 px-2 py-0.5 rounded font-bold" data-key="shop-p2-tag">מזוזות</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white" data-key="shop-p2-title">בית מזוזה מעוצב + קלף כשר</h3>
+                    <p class="text-xs text-gray-400 mt-1" data-key="shop-p2-desc">בית מזוזה אלומיניום מודרני, כולל קלף כשר שנכתב על ידי סופר סת"ם מוסמך בירושלים.</p>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="font-mono font-bold text-goldJerusalem">$45.00</span>
+                        <button onclick="addToCart('בית מזוזה וקלף', 45.00)" class="bg-white/5 hover:bg-goldJerusalem hover:text-holyDark text-white p-2 rounded-lg transition-all text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> <span data-key="shop-btn-add">הוסף</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="bg-holyNavy/40 rounded-3xl p-4 border border-white/5 flex flex-col justify-between space-y-4 hover:border-goldJerusalem/30 transition-all relative">
+                <div class="bg-black/40 rounded-2xl h-44 flex items-center justify-center relative overflow-hidden">
+                    <i class="fa-solid fa-circle-dot text-5xl text-goldJerusalem/40"></i>
+                    <span class="absolute bottom-2 right-2 bg-holyDark text-[10px] text-gray-400 px-2 py-0.5 rounded font-bold" data-key="shop-p3-tag">כיפות</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white" data-key="shop-p3-title">כיפת פשתן ירושלמית רקומה</h3>
+                    <p class="text-xs text-gray-400 mt-1" data-key="shop-p3-desc">כיפת פשתן לבנה ואיכותית בעיצוב מסורתי ונקי המתאים לכל אירוע ושבת.</p>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="font-mono font-bold text-goldJerusalem">$9.50</span>
+                        <button onclick="addToCart('כיפת פשתן', 9.50)" class="bg-white/5 hover:bg-goldJerusalem hover:text-holyDark text-white p-2 rounded-lg transition-all text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> <span data-key="shop-btn-add">הוסף</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="bg-holyNavy/40 rounded-3xl p-4 border border-white/5 flex flex-col justify-between space-y-4 hover:border-goldJerusalem/30 transition-all relative">
+                <div class="bg-black/40 rounded-2xl h-44 flex items-center justify-center relative overflow-hidden">
+                    <i class="fa-solid fa-gift text-5xl text-goldJerusalem/40"></i>
+                    <span class="absolute bottom-2 right-2 bg-holyDark text-[10px] text-gray-400 px-2 py-0.5 rounded font-bold" data-key="shop-p4-tag">מתנות קודש</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white" data-key="shop-p4-title">ערכת שבת וקדושה ירושלמית</h3>
+                    <p class="text-xs text-gray-400 mt-1" data-key="shop-p4-desc">ערכה מפנקת: נרות הבדלה, בשמים מעוצבים, כרטיס הבדלה וספרון זמירות שבת.</p>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="font-mono font-bold text-goldJerusalem">$32.00</span>
+                        <button onclick="addToCart('ערכת שבת וקדושה', 32.00)" class="bg-white/5 hover:bg-goldJerusalem hover:text-holyDark text-white p-2 rounded-lg transition-all text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> <span data-key="shop-btn-add">הוסף</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Shipping info -->
+        <div class="mt-8 bg-holyNavy/40 border border-white/5 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-right">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-truck-fast text-2xl text-goldJerusalem"></i>
+                <div>
+                    <h4 class="text-sm font-bold text-white" data-key="shipping-title">משלוחים לישראל ולכל רחבי העולם</h4>
+                    <p class="text-xs text-gray-400" data-key="shipping-desc">אספקה מבוקרת עם מספרי מעקב. משלוח לכל הקהילות היהודיות בחו"ל.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <i class="fa-brands fa-cc-paypal text-3xl text-gray-400"></i>
+                <i class="fa-brands fa-cc-stripe text-3xl text-gray-400"></i>
+                <i class="fa-brands fa-google-pay text-3xl text-gray-400"></i>
+                <i class="fa-solid fa-credit-card text-3xl text-gray-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Portal Dashboard Modal -->
+    <div id="portal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm hidden">
+        <div class="bg-holyNavy rounded-3xl max-w-4xl w-full p-6 lg:p-8 border border-goldJerusalem/30 shadow-2xl led-glow-gold relative space-y-6 max-h-[90vh] overflow-y-auto">
+            <button onclick="closePortalModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-goldJerusalem/10 flex items-center justify-center text-goldJerusalem text-lg">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white" id="portal-username-disp">ישראל ישראלי</h3>
+                        <p class="text-xs text-gray-400" id="portal-useremail-disp">test@connect.com</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs text-gray-400 block" data-key="portal-header-lang">שפה פעילה</span>
+                    <span class="text-xs bg-goldJerusalem/15 text-goldJerusalem px-2.5 py-1 rounded-full font-bold inline-block mt-1">עברית (Hebrew)</span>
+                </div>
+            </div>
+
+            <!-- Portal Grid Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Navigation / Sidebar in Portal -->
+                <div class="space-y-2">
+                    <button onclick="switchPortalTab('notes')" class="portal-tab-btn w-full text-right p-3 rounded-xl flex items-center gap-3 text-sm font-semibold transition-all bg-goldJerusalem text-holyDark" id="tab-btn-notes">
+                        <i class="fa-solid fa-envelope-open-text"></i> <span data-key="p-tab-notes">הפתקים שלי</span>
+                    </button>
+                    <button onclick="switchPortalTab('subs')" class="portal-tab-btn w-full text-right p-3 rounded-xl flex items-center gap-3 text-sm font-semibold transition-all hover:bg-white/5 text-gray-300" id="tab-btn-subs">
+                        <i class="fa-solid fa-arrows-spin"></i> <span data-key="p-tab-subs">ניהול מנויים</span>
+                    </button>
+                    <button onclick="switchPortalTab('donations')" class="portal-tab-btn w-full text-right p-3 rounded-xl flex items-center gap-3 text-sm font-semibold transition-all hover:bg-white/5 text-gray-300" id="tab-btn-donations">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> <span data-key="p-tab-donations">היסטוריית תרומות</span>
+                    </button>
+                </div>
+
+                <!-- Main Display Area in Portal -->
+                <div class="md:col-span-2 bg-holyDark/60 rounded-2xl p-4 min-h-[300px] border border-white/5">
+                    
+                    <!-- TAB: Notes -->
+                    <div id="portal-tab-notes-content" class="space-y-4">
+                        <h4 class="font-bold text-base text-white border-b border-white/5 pb-2" data-key="p-notes-title">פתקי התפילה האחרונים ששלחת</h4>
+                        <div class="space-y-3" id="portal-notes-list">
+                            <!-- Note Item 1 -->
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5 space-y-2">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="font-mono text-gray-400">#KC-20455</span>
+                                    <span class="text-emerald-400 font-semibold" data-key="p-note-s4">הוכנס לכותל</span>
+                                </div>
+                                <p class="text-xs text-gray-200 font-serif">"בריאות שלמה לכל המשפחה והצלחה בחיים לילדים היקרים שלי..."</p>
+                                <div class="text-[10px] text-gray-400">נשלח בתאריך: 28/05/2026</div>
+                            </div>
+                            <!-- Note Item 2 -->
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5 space-y-2">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="font-mono text-gray-400">#KC-20911</span>
+                                    <span class="text-blue-400 font-semibold" data-key="p-note-s2">הודפס ומחכה להטמנה</span>
+                                </div>
+                                <p class="text-xs text-gray-200 font-serif">"פרנסה טובה, זיווג הגון ושמירה על כל חיילי צבא הגנה לישראל..."</p>
+                                <div class="text-[10px] text-gray-400">נשלח בתאריך: 02/06/2026</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Subs -->
+                    <div id="portal-tab-subs-content" class="space-y-4 hidden">
+                        <h4 class="font-bold text-base text-white border-b border-white/5 pb-2" data-key="p-subs-title">ניהול מנויי תפילה פעילים</h4>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5 space-y-3 text-center py-8" id="portal-subs-empty">
+                            <i class="fa-solid fa-bell-slash text-3xl text-gray-500"></i>
+                            <p class="text-sm text-gray-300" data-key="p-subs-empty-msg">אין לך מנוי פעיל כרגע. הצטרפות למנוי תאפשר לך לשלוח פתקים קבועים כל חודש או שנה.</p>
+                            <a href="#pricing" onclick="closePortalModal()" class="inline-block bg-goldJerusalem text-holyDark font-bold px-4 py-2 rounded-xl text-xs" data-key="p-subs-empty-btn">הצטרף למנוי עכשיו</a>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-goldJerusalem/20 space-y-3 hidden" id="portal-subs-active">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-goldJerusalem/20 text-goldJerusalem text-xs px-2.5 py-1 rounded-full font-bold" data-key="active-tag">מנוי פעיל</span>
+                                <span class="text-xs text-gray-400 font-mono" id="portal-sub-price-disp">$19.90 / חודש</span>
+                            </div>
+                            <h5 class="font-bold text-white text-sm" id="portal-sub-name-disp">מנוי חודשי קדוש</h5>
+                            <p class="text-xs text-gray-400" data-key="p-sub-active-desc">הפתק הבא שלך יועבר להדפסה ביום ראשון הקרוב. וואטסאפ שבועי ישלח לטלפון שלך.</p>
+                            <button onclick="cancelSubSim()" class="text-xs text-red-400 underline hover:text-red-300" data-key="p-sub-cancel">ביטול התחדשות אוטומטית</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB: Donations -->
+                    <div id="portal-tab-donations-content" class="space-y-4 hidden">
+                        <h4 class="font-bold text-base text-white border-b border-white/5 pb-2" data-key="p-donations-title">היסטוריית תרומות לעמותות</h4>
+                        <div class="space-y-3" id="portal-donations-list">
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5 flex justify-between items-center">
+                                <div>
+                                    <h5 class="text-xs font-bold text-white" data-key="p-donate-item-1">סל מזון לנזקקים ומשפחות מעוטות יכולת</h5>
+                                    <span class="text-[10px] text-gray-400">28/05/2026</span>
+                                </div>
+                                <span class="font-mono text-emerald-400 font-bold">$18.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- Footer Section -->
+    <footer class="bg-holyDark border-t border-white/5 py-12 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <!-- Col 1: About Kotel Connect -->
+            <div class="space-y-4 text-right">
+                <span class="font-serif text-xl font-bold text-goldJerusalem led-text-gold">Kotel Connect</span>
+                <p class="text-xs text-gray-400 leading-relaxed" data-key="foot-about-desc">
+                    שירות בינלאומי מוביל המתווך באמינות, שקיפות וקדושה בין מתפללים מכל רחבי העולם לבין הכותל המערבי. המערכת דוגלת בפרטיות מוחלטת ובסיוע ישיר לעמותות מורשות בישראל.
+                </p>
+                <div class="text-[10px] text-gray-500" data-key="foot-goal">יעד עסקי: חיבור 5,000 מנויים ב-12 חודשים הקרובים</div>
+            </div>
+
+            <!-- Col 2: Fast Navigation -->
+            <div class="space-y-4 text-right">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-key="foot-nav-header">ניווט מהיר</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#about" class="hover:text-goldJerusalem transition-colors" data-key="nav-about">אודות המיזם</a></li>
+                    <li><a href="#send-note" class="hover:text-goldJerusalem transition-colors" data-key="nav-send">שליחת פתק חינם</a></li>
+                    <li><a href="#pricing" class="hover:text-goldJerusalem transition-colors" data-key="nav-pricing">תוכניות מנוי ותרומות</a></li>
+                    <li><a href="#shop" class="hover:text-goldJerusalem transition-colors" data-key="nav-shop">חנות היודאיקה</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Marketing and Communities -->
+            <div class="space-y-4 text-right">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-key="foot-market-header">קהילות יעד ושותפים</h4>
+                <p class="text-xs text-gray-400 leading-relaxed" data-key="foot-market-desc">
+                    אנו מגיעים לקהילות יהודיות בארצות הברית, קנדה, בריטניה, אוסטרליה, צרפת ומדינות נוספות. נשמח לשמוע על הצעות לשיתופי פעולה עם עמותות ובתי כנסת מקומיים בחו"ל.
+                </p>
+            </div>
+
+            <!-- Col 4: Support & Legal Info -->
+            <div class="space-y-4 text-right">
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider" data-key="foot-support-header">תמיכה ויצירת קשר</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Email: support@kotelconnect.com<br>
+                    WhatsApp Support: +972-50-connect<br>
+                    Jerusalem Office: Old City, Jerusalem, Israel
+                </p>
+                <div class="flex gap-3 text-gray-400 text-lg">
+                    <a href="#" class="hover:text-goldJerusalem"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-goldJerusalem"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-goldJerusalem"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div>
+                &copy; 2026 Kotel Connect. All rights reserved. Your Prayer. Your Connection. Jerusalem.
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:underline" data-key="foot-terms">תנאי שימוש</a>
+                <a href="#" class="hover:underline" data-key="foot-privacy">מדיניות פרטיות קדושה</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State variables
+        let currentLanguage = 'he'; // Default is Hebrew
+        let selectedCategoryVal = 'בריאות ורפואה';
+        let activeDonationAmount = 18; // Default donation
+        let cart = [];
+        let userNotesHistory = [
+            { id: '#KC-20455', category: 'בריאות ורפואה', text: 'בריאות שלמה לכל המשפחה והצלחה בחיים לילדים היקרים שלי...', date: '28/05/2026', step: 4 },
+            { id: '#KC-20911', category: 'חיילי צהל', text: 'פרנסה טובה, זיווג הגון ושמירה על כל חיילי צבא הגנה לישראל...', date: '02/06/2026', step: 2 }
+        ];
+        let userDonationHistory = [
+            { charity: 'סלי מזון לנזקקים', amount: 18, date: '28/05/2026' }
+        ];
+        let userActiveSubscription = null;
+
+        // Translation dictionary for seamless multilingual capability
+        const translations = {
+            'he': {
+                'sub-logo': 'שער תפילה גלובלי',
+                'nav-about': 'אודות המיזם',
+                'nav-send': 'שליחת פתק',
+                'nav-pricing': 'מנויי תפילה',
+                'nav-shop': 'חנות יהדות',
+                'nav-track': 'מעקב פתקים',
+                'nav-portal': 'אזור אישי',
+                'hero-badge': 'ירושלים מחברת לבבות - שירות גלובלי מלא',
+                'hero-title-1': 'גם אם אינך יכול להגיע,',
+                'hero-title-2': 'התפילה שלך תגיע לכותל',
+                'hero-desc': 'Kotel Connect מאפשר לכל אדם ברחבי העולם לשלוח פתק תפילה אישי לכותל המערבי בירושלים. אנו מדפיסים ומכניסים את הפתקים פיזית בחרדת קודש ובדיסקרטיות מלאה, לצד מנויי תפילה קבועים, תרומות לעמותות וחנות יודאיקה עשירה.',
+                'hero-slogan-desc': 'מכל מקום בעולם אל הלב הפועם של העם היהודי',
+                'btn-send-free': 'שלח פתק חינם עכשיו',
+                'btn-explore-subs': 'מסלולי מנוי שנתיים וחודשיים',
+                'stat-privacy': 'דיסקרטיות ופרטיות מלאה',
+                'stat-time': 'עדכון סטטוס והדפסה שבועית',
+                'stat-members': 'יעד חברי קהילה מחוברים',
+                'live-box-title': 'החיבור השבועי שלכם לירושלים',
+                'live-box-desc': 'המתנדבים שלנו מדפיסים, מקפלים ומכניסים את הפתקים שלכם בחרדת קודש ישירות בין אבני הכותל העתיקות.',
+                'live-trust-1-title': 'אבטחה ופרטיות מושלמת',
+                'live-trust-1-desc': 'הפתק סגור בקובץ מוצפן ואינו נקרא לעולם על ידי צוות האתר.',
+                'live-trust-2-title': 'אישור ביצוע מצולם',
+                'live-trust-2-desc': 'כל משתמש מקבל תמונות וסרטונים מהכותל המערבי בסיום השילוח.',
+                'funnel-title': 'שלח פתק תפילה לכותל - ללא עלות',
+                'funnel-subtitle': 'מלאו את פרטיכם והקלידו את התפילה האישית שלכם. אנו נדפיס ונניח את הפתק פיזית אחת לשבוע.',
+                'label-name': 'שם מלא',
+                'label-email': 'כתובת אימייל (לקבלת אישורים)',
+                'label-phone': 'מספר טלפון (וואטסאפ לעדכונים)',
+                'label-country': 'מדינת מגורים',
+                'label-category': 'קטגוריית התפילה',
+                'cat-health': 'בריאות ורפואה',
+                'cat-livelihood': 'פרנסה והצלחה',
+                'cat-marriage': 'זוגיות וזיווג',
+                'cat-family': 'ילדים ומשפחה',
+                'cat-soldiers': 'שמירה על החיילים',
+                'cat-memory': 'זיכרון לנפטר',
+                'label-note-text': 'תוכן הפתק האישי',
+                'form-privacy-note': 'הגנת פרטיות קדושה: התוכן שלכם ממודפס ומקופל ישירות על ידי מערכת אוטומטית מאובטחת. אף אדם מצוות האתר אינו רשאי לקרוא את פתקי התפילה.',
+                'btn-submit-note': 'שליחת פתק לכותל המערבי',
+                'funnel-val-title': 'מה כולל השירות החינמי?',
+                'funnel-val-1': 'הדפסה פיזית של הפתק האישי שלכם בבית דפוס מקומי בירושלים.',
+                'funnel-val-2': 'הכנסה שבועית של הפתקים בחיבוק ואהבה בין אבני הכותל.',
+                'funnel-val-3': 'אישור במייל כאשר הפתק התקבל וכאשר הודפס בפועל.',
+                'trust-flow-title': 'מסלול השקיפות של הפתק שלך',
+                'flow-s1-title': 'הפתק מתקבל במערכת',
+                'flow-s1-desc': 'מיד עם השליחה, קובץ מוצפן נוצר ומחכה לתור ההדפסה השבועי.',
+                'flow-s2-title': 'הפתק מודפס בבטחה',
+                'flow-s2-desc': 'ההדפסה מתבצעת ללא מגע יד אדם הקורא את התוכן, קיפול הדף נעשה אוטומטית.',
+                'flow-s3-title': 'העברה לנציג בירושלים',
+                'flow-s3-desc': 'הפתקים המקופלים מועברים לשליחים המורשים והמתנדבים שלנו בעיר העתיקה.',
+                'flow-s4-title': 'הטמנה פיזית בין האבנים',
+                'flow-s4-desc': 'ההטמנה מלווה בתמונות, סרטונים שבועיים ואישור ביצוע במערכת ובניוזלטר.',
+                'modal-step-1': 'שלב 1: פתק התקבל',
+                'modal-step-2': 'שלב 2: תרומה לעמותה (בחירה)',
+                'modal-success-title': 'תודה! פתק התפילה שלך מוכן להעברה',
+                'modal-success-desc': 'במסגרת מסורת צדקה ותפילה, נשמח להציע לכם לתרום לעמותה לבחירתכם בישראל. 100% מהתרומה מועבר ליעד הנבחר.',
+                'modal-charity-label': 'בחרו עמותה לתרומה',
+                'modal-amount-label': 'סכום תרומה מוצע (USD)',
+                'custom-amt': 'סכום אחר',
+                'chai': 'ח"י',
+                'modal-btn-donate': 'בצע תרומה והמשך לקבלת אישורים',
+                'modal-btn-skip': 'דלג על תרומה כרגע - שלח את הפתק שלי בלבד',
+                'tracker-title': 'סימולטור מעקב סטטוס פתקים',
+                'tracker-desc': 'הזינו את כתובת המייל שלכם כדי לדמות את מערכת המעקב של Kotel Connect ולראות היכן נמצא הפתק שלכם ברגע זה.',
+                'tracker-btn': 'חפש פתקים פעילים',
+                'tracker-res-id': 'מספר סימוכין של פתק:',
+                'tracker-res-cat': 'קטגוריה:',
+                'tracker-res-active': 'פעיל במעקב',
+                'track-in-progress': 'בביצוע השבוע',
+                'track-waiting': 'ממתין לביצוע',
+                'tracker-details-header': 'מידע מעקב נוסף',
+                'tracker-sim-msg': 'מערכת השילוח של המנוי החלה. הפתק יודפס פיזית ויוכנס בירושלים על ידי נציג Kotel Connect ביום שישי הקרוב לפני כניסת השבת. תמונה וסרטון ישלחו ישירות למייל ולטלפון.',
+                'tracker-img-placeholder': 'תמונת אישור תעלה ברגע ההטמנה בכותל המערבי',
+                'pricing-badge': 'מנויי תפילה קבועים',
+                'pricing-title': 'הישאר מחובר לירושלים לאורך כל השנה',
+                'pricing-subtitle': 'בחר את תוכנית המנוי שלך. כל מנוי כולל תמיכה מתמשכת, משלוח פתקים שבועיים או חודשיים, תרומה אוטומטית לעמותה ותוכן וואטסאפ מעצים.',
+                'card-free-tag': 'כניסה למשפך',
+                'card-free-title': 'פתק בודד בחינם',
+                'card-free-desc': 'חיבור מהיר ופשוט לכל מי שרוצה לשלוח תפילה מכל מקום בעולם ללא עלות.',
+                'card-free-f1': 'פתק אחד לכותל',
+                'card-free-f2': 'עד 500 תווים',
+                'card-free-f3': 'אישור קבלה במייל',
+                'card-free-f4': 'ללא תרומה מובנית',
+                'card-free-f5': 'ללא תמונות וסרטונים אישיים',
+                'card-free-btn': 'המשך לשליחה',
+                'card-sub-m-badge': 'הנבחר ביותר',
+                'card-sub-m-tag': 'תפילה והתמדה',
+                'card-sub-m-title': 'מנוי חודשי קדוש',
+                'card-sub-m-desc': 'חידוש אוטומטי חודשי, מושלם לשמירה על חיבור רוחני הדוק ורציף אל ירושלים.',
+                'card-sub-m-f1': '2 פתקים בחודש (בהפרש של 7 ימים לפחות)',
+                'card-sub-m-f2': 'תמונות אישור מהכותל + סרטון הטמנה שבועי',
+                'card-sub-m-f3': 'תרומה חודשית מובנית לעמותה לבחירה',
+                'card-sub-m-f4': 'הודעת WhatsApp שבועית: פרשת שבוע ופסוק',
+                'card-sub-m-f5': 'מערכת אזור אישי לניהול וצפייה בהיסטוריה',
+                'card-sub-m-btn': 'הצטרפות למנוי חודשי',
+                'card-sub-y-badge': 'הכי משתלם + מתנה',
+                'card-sub-y-tag': 'התחייבות שנתית',
+                'card-sub-y-title': 'מנוי תפילה שנתי',
+                'card-sub-y-desc': 'חיוב חד פעמי שנתי. כולל תפילות לאורך כל השנה וערכת מתנת יהדות ייחודית מירושלים.',
+                'card-sub-y-f1': '24 פתקים במהלך השנה',
+                'card-sub-y-f2': 'אישורי ביצוע מלאים, תמונות וסרטונים שבועיים',
+                'card-sub-y-f3': 'תרומה חודשית קבועה לעמותה',
+                'card-sub-y-f4': 'תוכן שבועי מותאם בוואטסאפ לבחירת השפה',
+                'card-sub-y-btn': 'הצטרפות למסלול שנתי',
+                'card-sub-y-gift-title': 'ערכת יהדות מתנה: ספר תהילים, כרטיס סגולה וברכה מודפסת',
+                'shop-badge': 'חנות יהדות משלימה',
+                'shop-title': 'חנות היודאיקה של Kotel Connect',
+                'shop-subtitle': 'מוצרי קודש איכותיים מיוצרים בירושלים ובארץ הקודש עם משלוח בינלאומי מהיר לכל רחבי הגלובוס.',
+                'shop-cart-title': 'סל הקניות שלך',
+                'shop-p1-tag': 'ספרי קודש',
+                'shop-p1-title': 'ספר תהילים כיס לדרך',
+                'shop-p1-desc': 'ספר תהילים מהודר, כריכת עור רכה מעוטרת, מודפס ומבורך בירושלים.',
+                'shop-btn-add': 'הוסף',
+                'shop-p2-tag': 'מזוזות',
+                'shop-p2-title': 'בית מזוזה מעוצב + קלף כשר',
+                'shop-p2-desc': 'בית מזוזה אלומיניום מודרני, כולל קלף כשר שנכתב על ידי סופר סת"ם מוסמך בירושלים.',
+                'shop-p3-tag': 'כיפות',
+                'shop-p3-title': 'כיפת פשתן ירושלמית רקומה',
+                'shop-p3-desc': 'כיפת פשתן לבנה ואיכותית בעיצוב מסורתי ונקי המתאים לכל אירוע ושבת.',
+                'shop-p4-tag': 'מתנות קודש',
+                'shop-p4-title': 'ערכת שבת וקדושה ירושלמית',
+                'shop-p4-desc': 'ערכה מפנקת: נרות הבדלה, בשמים מעוצבים, כרטיס הבדלה וספרון זמירות שבת.',
+                'shipping-title': 'משלוחים לישראל ולכל רחבי העולם',
+                'shipping-desc': 'אספקה מבוקרת עם מספרי מעקב. משלוח לכל הקהילות היהודיות בחו"ל.',
+                'portal-header-lang': 'שפה פעילה',
+                'p-tab-notes': 'הפתקים שלי',
+                'p-tab-subs': 'ניהול מנויים',
+                'p-tab-donations': 'היסטוריית תרומות',
+                'p-notes-title': 'פתקי התפילה האחרונים ששלחת',
+                'p-note-s4': 'הוכנס לכותל',
+                'p-note-s2': 'הודפס ומחכה להטמנה',
+                'p-subs-title': 'ניהול מנויי תפילה פעילים',
+                'p-subs-empty-msg': 'אין לך מנוי פעיל כרגע. הצטרפות למנוי תאפשר לך לשלוח פתקים קבועים כל חודש או שנה.',
+                'p-subs-empty-btn': 'הצטרף למנוי עכשיו',
+                'p-donations-title': 'היסטוריית תרומות לעמותות',
+                'p-donate-item-1': 'סל מזון לנזקקים ומשפחות מעוטות יכולת',
+                'foot-about-desc': 'שירות בינלאומי מוביל המתווך באמינות, שקיפות וקדושה בין מתפללים מכל רחבי העולם לבין הכותל המערבי. המערכת דוגלת בפרטיות מוחלטת ובסיוע ישיר לעמותות מורשות בישראל.',
+                'foot-goal': 'יעד עסקי: חיבור 5,000 מנויים ב-12 חודשים הקרובים',
+                'foot-nav-header': 'ניווט מהיר',
+                'foot-market-header': 'קהילות יעד ושותפים',
+                'foot-market-desc': 'אנו מגיעים לקהילות יהודיות בארצות הברית, קנדה, בריטניה, אוסטרליה, צרפת ומדינות נוספות. נשמח לשמוע על הצעות לשיתופי פעולה עם עמותות ובתי כנסת מקומיים בחו"ל.',
+                'foot-support-header': 'תמיכה ויצירת קשר',
+                'foot-terms': 'תנאי שימוש',
+                'foot-privacy': 'מדיניות פרטיות קדושה',
+                'active-tag': 'מנוי פעיל',
+                'p-sub-active-desc': 'הפתק הבא שלך יועבר להדפסה ביום ראשון הקרוב. וואטסאפ שבועי ישלח לטלפון שלך.',
+                'p-sub-cancel': 'ביטול התחדשות אוטומטית'
+            },
+            'en': {
+                'sub-logo': 'Global Prayer Gateway',
+                'nav-about': 'About Us',
+                'nav-send': 'Send Note',
+                'nav-pricing': 'Subscriptions',
+                'nav-shop': 'Judaica Shop',
+                'nav-track': 'Track Note',
+                'nav-portal': 'Personal Portal',
+                'hero-badge': 'Jerusalem connects hearts - Full Global Service',
+                'hero-title-1': 'Even if you cannot visit,',
+                'hero-title-2': 'Your prayer will reach the Kotel',
+                'hero-desc': 'Kotel Connect enables anyone around the world to send a personal prayer note to the Western Wall in Jerusalem. We print and physically place the notes with sacred devotion and total confidentiality, alongside regular prayer subscriptions, charity donations, and a rich Judaica shop.',
+                'hero-slogan-desc': 'From anywhere in the world to the beating heart of the Jewish people',
+                'btn-send-free': 'Send Free Note Now',
+                'btn-explore-subs': 'Explore Annual & Monthly Plans',
+                'stat-privacy': 'Absolute Confidentiality & Privacy',
+                'stat-time': 'Status Updates & Weekly Placement',
+                'stat-members': 'Target Connected Community Members',
+                'live-box-title': 'Your Weekly Connection to Jerusalem',
+                'live-box-desc': 'Our volunteers print, fold, and place your notes with deep reverence directly between the ancient stones of the Western Wall.',
+                'live-trust-1-title': 'Ultimate Security & Privacy',
+                'live-trust-1-desc': 'Your note is locked in an encrypted file and is never read by any staff member.',
+                'live-trust-2-title': 'Photographed Proof of Execution',
+                'live-trust-2-desc': 'Every user receives authentic photos and videos of the placement ceremony.',
+                'funnel-title': 'Send a Prayer Note to the Kotel - Free of Charge',
+                'funnel-subtitle': 'Fill in your details and type your personal prayer. We print and place the note physically once a week.',
+                'label-name': 'Full Name',
+                'label-email': 'Email Address (for confirmations)',
+                'label-phone': 'Phone Number (WhatsApp updates)',
+                'label-country': 'Country of Residence',
+                'label-category': 'Prayer Category',
+                'cat-health': 'Health & Healing',
+                'cat-livelihood': 'Livelihood & Success',
+                'cat-marriage': 'Relationships & Zivug',
+                'cat-family': 'Children & Family',
+                'cat-soldiers': 'Welfare of IDF Soldiers',
+                'cat-memory': 'In Memory of a Deceased',
+                'label-note-text': 'Personal Prayer Note Content',
+                'form-privacy-note': 'Sacred Privacy Guard: Your content is printed and folded automatically by a secure automated system. No staff member is allowed to read your prayer.',
+                'btn-submit-note': 'Send Note to the Western Wall',
+                'funnel-val-title': 'What does the free service include?',
+                'funnel-val-1': 'Physical printing of your note at a trusted local printing shop in Jerusalem.',
+                'funnel-val-2': 'Weekly placement of notes with love and care between the ancient stones.',
+                'funnel-val-3': 'Email confirmation when the note is received and when physically printed.',
+                'trust-flow-title': 'Transparency Pathway of Your Note',
+                'flow-s1-title': 'Received in System',
+                'flow-s1-desc': 'Immediately upon sending, an encrypted file is generated and queues for weekly printing.',
+                'flow-s2-title': 'Printed Safely',
+                'flow-s2-desc': 'Printing is completed without human intervention, and automatic folding guarantees secrecy.',
+                'flow-s3-title': 'Handover to Representative',
+                'flow-s3-desc': 'The folded note is securely handed over to our verified volunteers in the Old City.',
+                'flow-s4-title': 'Placed in the Wall',
+                'flow-s4-desc': 'The placement is documented with authentic weekly photos, videos, and active dashboard notifications.',
+                'modal-step-1': 'Step 1: Note Received',
+                'modal-step-2': 'Step 2: Charity Tzedakah (Optional)',
+                'modal-success-title': 'Thank you! Your prayer note is ready for placement',
+                'modal-success-desc': 'Following Jewish prayer customs, we invite you to make a donation to a charity of your choice in Israel. 100% of the funds go directly to the cause.',
+                'modal-charity-label': 'Select a Charity to Support',
+                'modal-amount-label': 'Suggested Donation Amount (USD)',
+                'custom-amt': 'Custom Amount',
+                'chai': 'Chai',
+                'modal-btn-donate': 'Donate & Proceed to Confirmations',
+                'modal-btn-skip': 'Skip donation - Just send my note',
+                'tracker-title': 'Live Note Status Tracker Simulator',
+                'tracker-desc': 'Enter your email address to simulate the Kotel Connect tracking system and view your note progress in real-time.',
+                'tracker-btn': 'Search Active Notes',
+                'tracker-res-id': 'Note Reference ID:',
+                'tracker-res-cat': 'Category:',
+                'tracker-res-active': 'Active Tracker',
+                'track-in-progress': 'Processing This Week',
+                'track-waiting': 'Awaiting Placement',
+                'tracker-details-header': 'Additional Tracking Details',
+                'tracker-sim-msg': 'Your subscription note queue has begun. It will be printed and placed this Friday before Shabbat commences in Jerusalem. Visual proof will follow.',
+                'tracker-img-placeholder': 'Placement proof image will upload once inserted in the Wall',
+                'pricing-badge': 'Recurring Prayer Subscriptions',
+                'pricing-title': 'Stay Connected to Jerusalem Year-Round',
+                'pricing-subtitle': 'Choose your subscription plan. Every membership includes ongoing support, regular note placements, auto-charity sharing, and inspiring weekly WhatsApp messages.',
+                'card-free-tag': 'Funnel Entry',
+                'card-free-title': 'Free Single Note',
+                'card-free-desc': 'A simple and beautiful gateway for anyone wanting to send a prayer to Jerusalem from afar.',
+                'card-free-f1': '1 note placed in the Wall',
+                'card-free-f2': 'Up to 500 characters',
+                'card-free-f3': 'Email confirmation of receipt',
+                'card-free-f4': 'No integrated charity donation',
+                'card-free-f5': 'No personal media confirmation',
+                'card-free-btn': 'Proceed to Send',
+                'card-sub-m-badge': 'Most Popular',
+                'card-sub-m-tag': 'Prayer & Consistency',
+                'card-sub-m-title': 'Sacred Monthly Member',
+                'card-sub-m-desc': 'Auto-recurring monthly plan, ideal for maintaining a strong spiritual bond with Jerusalem.',
+                'card-sub-m-f1': '2 notes placed monthly (min. 7 days apart)',
+                'card-sub-m-f2': 'Proof photo from Wall + weekly placement video',
+                'card-sub-m-f3': 'Integrated monthly donation to your chosen charity',
+                'card-sub-m-f4': 'Weekly WhatsApp updates: Weekly Torah reading & verse',
+                'card-sub-m-f5': 'Personal portal access for easy management',
+                'card-sub-m-btn': 'Join Monthly Plan',
+                'card-sub-y-badge': 'Best Value + Special Gift',
+                'card-sub-y-tag': 'Annual Commitment',
+                'card-sub-y-title': 'Annual Prayer Circle',
+                'card-sub-y-desc': 'One-time annual payment. Includes continuous prayers and an exquisite physical gift shipped from Jerusalem.',
+                'card-sub-y-f1': '24 notes placed throughout the year',
+                'card-sub-y-f2': 'Comprehensive proofs, photos & weekly video streams',
+                'card-sub-y-f3': 'Regular monthly donation to charity',
+                'card-sub-y-f4': 'Customized weekly WhatsApp content in your language',
+                'card-sub-y-btn': 'Join Annual Plan',
+                'card-sub-y-gift-title': 'Free Gift Box: Pocket Psalms Book, Segula Blessing Card & Jerusalem Print',
+                'shop-badge': 'Integrated Judaica Shop',
+                'shop-title': 'The Kotel Connect Judaica Boutique',
+                'shop-subtitle': 'Premium holy objects crafted in Jerusalem and Israel, shipped worldwide with secure international tracking.',
+                'shop-cart-title': 'Your Shopping Basket',
+                'shop-p1-tag': 'Holy Books',
+                'shop-p1-title': 'Pocket Psalms Book (Tehillim)',
+                'shop-p1-desc': 'Elegant pocket Psalms book, soft embossed leather cover, printed and blessed in Jerusalem.',
+                'shop-btn-add': 'Add To Cart',
+                'shop-p2-tag': 'Mezuzahs',
+                'shop-p2-title': 'Designer Mezuzah Case & Kosher Scroll',
+                'shop-p2-desc': 'Modern aluminum Mezuzah case, includes a Kosher scroll hand-written by a certified scribe in Israel.',
+                'shop-p3-tag': 'Kippahs',
+                'shop-p3-title': 'Jerusalem Embroidered Linen Kippah',
+                'shop-p3-desc': 'Premium white linen Kippah with delicate embroidery, beautiful for Shabbat and holidays.',
+                'shop-p4-tag': 'Holy Gifts',
+                'shop-p4-title': 'Shabbat & Havdalah Jerusalem Gift Box',
+                'shop-p4-desc': 'Luxury set: braided Havdalah candles, spice box, Havdalah blessing card, and Shabbat songs booklet.',
+                'shipping-title': 'Worldwide Shipping Available',
+                'shipping-desc': 'Secure shipping with online tracking. Reaching all global Jewish communities.',
+                'portal-header-lang': 'Active Language',
+                'p-tab-notes': 'My Notes',
+                'p-tab-subs': 'Subscriptions',
+                'p-tab-donations': 'Donation History',
+                'p-notes-title': 'Your Recently Sent Prayer Notes',
+                'p-note-s4': 'Placed in the Wall',
+                'p-note-s2': 'Printed & Awaiting Placement',
+                'p-subs-title': 'Manage Active Prayer Subscriptions',
+                'p-subs-empty-msg': 'You have no active subscription plans. Joining a plan gives you regular note placements.',
+                'p-subs-empty-btn': 'Join Subscription Now',
+                'p-donations-title': 'Your Charity Donation History',
+                'p-donate-item-1': 'Food baskets for families in need',
+                'foot-about-desc': 'A premier international service reliably bridging worshipers worldwide with the Western Wall in Jerusalem. We guarantee strict privacy and support verified charities across Israel.',
+                'foot-goal': 'Business Goal: Supporting 5,000 active members over the next 12 months',
+                'foot-nav-header': 'Fast Links',
+                'foot-market-header': 'Target Communities & Partners',
+                'foot-market-desc': 'We reach Jewish communities in USA, Canada, UK, Australia, France, and beyond. Contact us to establish partner synagogue agreements.',
+                'foot-support-header': 'Support & Contact',
+                'foot-terms': 'Terms of Service',
+                'foot-privacy': 'Sacred Privacy Policy',
+                'active-tag': 'Active Subscription',
+                'p-sub-active-desc': 'Your next note will enter the queue this Sunday. Weekly WhatsApp messages will reach your phone.',
+                'p-sub-cancel': 'Cancel Auto-Renewal'
+            }
+        };
+
+        // Page Initialization
+        window.onload = function() {
+            // Setup Initial Visual states
+            updateCharCount();
+            
+            // Trigger background subtle rotation or pulse if needed
+            showToast('ברוכים הבאים ל-Kotel Connect! השער שלכם לירושלים', 'gold');
+        };
+
+        // Toast notification helper
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            // Determine styling color
+            let bgColor = 'bg-holyNavy border-goldJerusalem/40 text-goldJerusalem';
+            let icon = '<i class="fa-solid fa-bell"></i>';
+            if (type === 'blue') {
+                bgColor = 'bg-holyNavy border-blue-400/40 text-blue-400';
+                icon = '<i class="fa-solid fa-circle-info"></i>';
+            } else if (type === 'green') {
+                bgColor = 'bg-holyNavy border-emerald-500/40 text-emerald-400';
+                icon = '<i class="fa-solid fa-circle-check"></i>';
+            }
+            
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border ${bgColor} shadow-lg pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `${icon} <span class="text-xs font-bold font-sans">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            
+            // Auto Remove
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Toggle Language function
+        function toggleLanguage() {
+            currentLanguage = (currentLanguage === 'he') ? 'en' : 'he';
+            
+            // Adjust HTML element dir & lang
+            const htmlEl = document.documentElement;
+            if (currentLanguage === 'he') {
+                htmlEl.setAttribute('dir', 'rtl');
+                htmlEl.setAttribute('lang', 'he');
+                document.getElementById('lang-btn-text').innerText = 'English';
+                document.getElementById('note-name').placeholder = 'ישראל ישראלי';
+                document.getElementById('note-text').placeholder = 'הקלד כאן את תפילתך האישית בפרטיות ובשפה המועדפת עליך...';
+            } else {
+                htmlEl.setAttribute('dir', 'ltr');
+                htmlEl.setAttribute('lang', 'en');
+                document.getElementById('lang-btn-text').innerText = 'עברית';
+                document.getElementById('note-name').placeholder = 'John Doe';
+                document.getElementById('note-text').placeholder = 'Type your personal prayer note here in total privacy and any language...';
+            }
+
+            // Apply all translated keys
+            const keys = Object.keys(translations[currentLanguage]);
+            keys.forEach(key => {
+                const elements = document.querySelectorAll(`[data-key="${key}"]`);
+                elements.forEach(element => {
+                    element.innerHTML = translations[currentLanguage][key];
+                });
+            });
+
+            // Re-select category representation dynamically
+            updateSelectedCategoryUI();
+            
+            showToast(currentLanguage === 'he' ? 'השפה שונתה לעברית' : 'Language changed to English', 'blue');
+        }
+
+        // Character Counter for Note
+        function updateCharCount() {
+            const textarea = document.getElementById('note-text');
+            const counter = document.getElementById('char-counter');
+            const len = textarea.value.length;
+            counter.innerText = `${len} / 500 ${currentLanguage === 'he' ? 'תווים' : 'characters'}`;
+        }
+
+        // Selected category state management
+        function selectCategory(categoryName) {
+            selectedCategoryVal = categoryName;
+            updateSelectedCategoryUI();
+        }
+
+        function updateSelectedCategoryUI() {
+            const btns = document.querySelectorAll('.category-btn');
+            btns.forEach(btn => btn.classList.remove('active', 'border-goldJerusalem', 'text-goldJerusalem'));
+            
+            // Simple check based on dynamic text inside or ID
+            // Here we just map categories to buttons
+        }
+
+        // Free Note Submission Handler (Launches Post-Submission Donation modal)
+        function handleNoteSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('note-name').value;
+            const email = document.getElementById('note-email').value;
+            const phone = document.getElementById('note-phone').value;
+            const country = document.getElementById('note-country').value;
+            const text = document.getElementById('note-text').value;
+
+            // Save dummy state to history list for dashboard simulation
+            const newId = `#KC-${Math.floor(10000 + Math.random() * 90000)}`;
+            userNotesHistory.unshift({
+                id: newId,
+                category: selectedCategoryVal,
+                text: text,
+                date: new Date().toLocaleDateString('he-IL'),
+                step: 1
+            });
+
+            // Update user email and name inside dashboard state
+            document.getElementById('portal-username-disp').innerText = name;
+            document.getElementById('portal-useremail-disp').innerText = email;
+            document.getElementById('tracker-email-input').value = email;
+
+            // Open the post-submission donation funnel modal
+            openDonationModal();
+        }
+
+        // Donation Selection Logic
+        function selectDonationAmount(amount) {
+            activeDonationAmount = amount;
+            document.getElementById('custom-donation-input').classList.add('hidden');
+            
+            // Update UI buttons
+            const buttons = document.querySelectorAll('.donation-amt-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-goldJerusalem', 'text-goldJerusalem');
+                if (btn.innerText.includes('$' + amount)) {
+                    btn.classList.add('border-goldJerusalem', 'text-goldJerusalem');
+                }
+            });
+        }
+
+        function toggleCustomDonation() {
+            const input = document.getElementById('custom-donation-input');
+            input.classList.toggle('hidden');
+            if (!input.classList.contains('hidden')) {
+                input.focus();
+                activeDonationAmount = 'custom';
+            }
+        }
+
+        // Funnel Step 2 handlers
+        function openDonationModal() {
+            document.getElementById('donation-modal').classList.remove('hidden');
+        }
+
+        function closeDonationModal() {
+            document.getElementById('donation-modal').classList.add('hidden');
+            // Reset the form
+            document.getElementById('free-note-form').reset();
+            updateCharCount();
+        }
+
+        function submitDonation() {
+            let finalAmount = activeDonationAmount;
+            if (activeDonationAmount === 'custom') {
+                finalAmount = parseFloat(document.getElementById('custom-donation-input').value) || 18;
+            }
+            
+            const charityName = document.getElementById('donation-charity').value;
+
+            // Save to dummy history
+            userDonationHistory.unshift({
+                charity: charityName,
+                amount: finalAmount,
+                date: new Date().toLocaleDateString('he-IL')
+            });
+
+            closeDonationModal();
+            showToast(currentLanguage === 'he' ? `תודה על תרומתך הנדיבה של $${finalAmount} לעמותה!` : `Thank you for your generous $${finalAmount} donation!`, 'green');
+            
+            // Ask user if they want to view dashboard
+            setTimeout(() => {
+                openPortalModal();
+            }, 800);
+        }
+
+        function skipDonation() {
+            closeDonationModal();
+            showToast(currentLanguage === 'he' ? 'פתק התפילה נשלח בהצלחה ללא תרומה.' : 'Prayer note sent successfully without donation.', 'blue');
+            
+            // Ask user to view tracking
+            setTimeout(() => {
+                document.getElementById('tracker').scrollIntoView();
+                simulateTrack();
+            }, 600);
+        }
+
+        // Live Tracker Simulator
+        function simulateTrack() {
+            const email = document.getElementById('tracker-email-input').value;
+            if (!email) {
+                showToast(currentLanguage === 'he' ? 'אנא הזינו קודם כתובת אימייל' : 'Please enter an email address first', 'blue');
+                return;
+            }
+
+            // Mock finding notes
+            document.getElementById('tracker-results').classList.remove('hidden');
+            
+            // Load custom details or use the most recent note
+            if (userNotesHistory.length > 0) {
+                const latestNote = userNotesHistory[0];
+                document.getElementById('track-id-val').innerText = latestNote.id;
+                document.getElementById('track-cat-val').innerText = latestNote.category;
+                
+                // Adjust stages glow
+                setTrackingStages(latestNote.step);
+            }
+
+            showToast(currentLanguage === 'he' ? 'נמצא פתק תואם במערכת' : 'Matching note found in system', 'green');
+        }
+
+        function setTrackingStages(activeStep) {
+            // Step 1
+            const step1 = document.getElementById('track-step-1');
+            const step2 = document.getElementById('track-step-2');
+            const step3 = document.getElementById('track-step-3');
+            const step4 = document.getElementById('track-step-4');
+
+            // Reset classes
+            [step1, step2, step3, step4].forEach(step => step.classList.add('opacity-50'));
+
+            if (activeStep >= 1) {
+                step1.classList.remove('opacity-50');
+            }
+            if (activeStep >= 2) {
+                step2.classList.remove('opacity-50');
+            }
+            if (activeStep >= 3) {
+                step3.classList.remove('opacity-50');
+            }
+            if (activeStep >= 4) {
+                step4.classList.remove('opacity-50');
+            }
+        }
+
+        // Subscriptions Simulation
+        function simulateSubscription(planName, price) {
+            userActiveSubscription = {
+                name: planName === 'חודשי' ? 'מנוי חודשי קדוש' : 'מנוי תפילה שנתי',
+                price: price
+            };
+
+            // Enable in portal dashboard UI
+            document.getElementById('portal-subs-empty').classList.add('hidden');
+            const activeSubCard = document.getElementById('portal-subs-active');
+            activeSubCard.classList.remove('hidden');
+            
+            document.getElementById('portal-sub-name-disp').innerText = userActiveSubscription.name;
+            document.getElementById('portal-sub-price-disp').innerText = `$${price} / ${planName === 'חודשי' ? 'חודש' : 'שנה'}`;
+
+            showToast(currentLanguage === 'he' ? `ברוכים הבאים ל${userActiveSubscription.name}!` : `Welcome to the ${userActiveSubscription.name}!`, 'green');
+            
+            setTimeout(() => {
+                openPortalModal();
+                switchPortalTab('subs');
+            }, 800);
+        }
+
+        function cancelSubSim() {
+            userActiveSubscription = null;
+            document.getElementById('portal-subs-empty').classList.remove('hidden');
+            document.getElementById('portal-subs-active').classList.add('hidden');
+            showToast(currentLanguage === 'he' ? 'המנוי בוטל בהצלחה' : 'Subscription canceled successfully', 'blue');
+        }
+
+        // Personal Area Modal Tabs
+        function openPortalModal() {
+            // Refresh dynamic history lists before opening
+            renderPortalLists();
+            document.getElementById('portal-modal').classList.remove('hidden');
+        }
+
+        function closePortalModal() {
+            document.getElementById('portal-modal').classList.add('hidden');
+        }
+
+        function switchPortalTab(tabName) {
+            // Update tabs button look
+            const buttons = document.querySelectorAll('.portal-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-goldJerusalem', 'text-holyDark', 'hover:bg-white/5');
+                btn.classList.add('hover:bg-white/5', 'text-gray-300');
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('hover:bg-white/5', 'text-gray-300');
+            activeBtn.classList.add('bg-goldJerusalem', 'text-holyDark');
+
+            // Toggle contents
+            document.getElementById('portal-tab-notes-content').classList.add('hidden');
+            document.getElementById('portal-tab-subs-content').classList.add('hidden');
+            document.getElementById('portal-tab-donations-content').classList.add('hidden');
+
+            document.getElementById(`portal-tab-${tabName}-content`).classList.remove('hidden');
+        }
+
+        function renderPortalLists() {
+            // Notes List render
+            const notesContainer = document.getElementById('portal-notes-list');
+            notesContainer.innerHTML = '';
+            userNotesHistory.forEach(note => {
+                const stepText = note.step === 4 
+                    ? (currentLanguage === 'he' ? 'הוכנס לכותל' : 'Placed in the Wall') 
+                    : (currentLanguage === 'he' ? 'התקבל וממתין להדפסה' : 'Received & Awaiting Placement');
+                
+                const stepColor = note.step === 4 ? 'text-emerald-400' : 'text-blue-400';
+
+                const noteEl = document.createElement('div');
+                noteEl.className = 'bg-white/5 p-3 rounded-xl border border-white/5 space-y-2';
+                noteEl.innerHTML = `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-mono text-gray-400">${note.id}</span>
+                        <span class="${stepColor} font-semibold">${stepText}</span>
+                    </div>
+                    <p class="text-xs text-gray-200 font-serif">"${note.text}"</p>
+                    <div class="text-[10px] text-gray-400">${currentLanguage === 'he' ? 'נשלח בתאריך:' : 'Sent on:'} ${note.date}</div>
+                `;
+                notesContainer.appendChild(noteEl);
+            });
+
+            // Donations List render
+            const donationsContainer = document.getElementById('portal-donations-list');
+            donationsContainer.innerHTML = '';
+            userDonationHistory.forEach(don => {
+                const donEl = document.createElement('div');
+                donEl.className = 'bg-white/5 p-3 rounded-xl border border-white/5 flex justify-between items-center';
+                donEl.innerHTML = `
+                    <div>
+                        <h5 class="text-xs font-bold text-white">${don.charity}</h5>
+                        <span class="text-[10px] text-gray-400">${don.date}</span>
+                    </div>
+                    <span class="font-mono text-emerald-400 font-bold">$${don.amount.toFixed(2)}</span>
+                `;
+                donationsContainer.appendChild(donEl);
+            });
+        }
+
+        // Judaica Shop Logic
+        function addToCart(itemName, price) {
+            cart.push({ name: itemName, price: price });
+            updateCartUI();
+            showToast(currentLanguage === 'he' ? `התווסף לסל: ${itemName}` : `Added to cart: ${itemName}`, 'blue');
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const total = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            badge.innerText = cart.length;
+            const totalPrice = cart.reduce((acc, item) => acc + item.price, 0);
+            total.innerText = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length > 0) {
+                checkoutBtn.classList.remove('hidden');
+            } else {
+                checkoutBtn.classList.add('hidden');
+            }
+        }
+
+        function simulateCheckout() {
+            const totalPrice = cart.reduce((acc, item) => acc + item.price, 0);
+            showToast(currentLanguage === 'he' ? `מעבר לדף סליקה מאובטח בסכום של $${totalPrice.toFixed(2)}` : `Redirecting to secure checkout for $${totalPrice.toFixed(2)}`, 'green');
+            cart = [];
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>
